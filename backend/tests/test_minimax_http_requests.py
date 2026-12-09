@@ -55,7 +55,7 @@ def requests_sent(monkeypatch):
 @pytest.mark.parametrize("host", ["api.minimax.io", "api.minimaxi.com"])
 @pytest.mark.parametrize("protocol", ["openai", "anthropic"])
 @pytest.mark.parametrize("stream", [False, True])
-@pytest.mark.parametrize("saved_model", [None, "MiniMax-M3", "MiniMax-M2.7", "custom-model"])
+@pytest.mark.parametrize("saved_model", [None, "MiniMax-M4", "MiniMax-M3", "MiniMax-M2.7", "custom-model"])
 async def test_minimax_default_and_saved_requests(requests_sent, host, protocol, stream, saved_model):
     manifest = next(p for p in get_provider_manifest() if p["provider"] == "minimax")
     model = saved_model or manifest["default_model_id"]

@@ -69,7 +69,7 @@ const FALLBACK_LLM_PROVIDERS: LLMProviderSpec[] = [
         supports_tool_choice: true,
         default_max_tokens: 16384,
         default_model_id: 'MiniMax-M3.1-Flash',
-        model_ids: ['MiniMax-M3.1-Flash', 'MiniMax-M3'],
+        model_ids: ['MiniMax-M3.1-Flash', 'MiniMax-M3', 'MiniMax-M4'],
         endpoints: [
             {
                 region: 'global_en',

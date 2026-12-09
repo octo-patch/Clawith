@@ -2425,6 +2425,18 @@ PROVIDER_REGISTRY: dict[str, ProviderSpec] = {
                 input_modalities=("text", "image", "video"),
                 thinking=("adaptive", "disabled"),
             ),
+            ProviderModelSpec(
+                model_id="MiniMax-M4",
+                context_window=1000000,
+                pricing_usd_per_million_tokens={
+                    "input": 0.80,
+                    "output": 3.10,
+                    "cache_read": 0.05,
+                    "cache_write": None,
+                },
+                input_modalities=("text", "image", "video"),
+                thinking=("adaptive",),
+            ),
         ),
         endpoints=(
             ProviderEndpoint(

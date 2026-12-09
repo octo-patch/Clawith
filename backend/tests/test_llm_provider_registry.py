@@ -12,7 +12,7 @@ def test_minimax_registry_contains_target_models_and_endpoints():
     spec = PROVIDER_REGISTRY["minimax"]
 
     assert spec.default_model_id == "MiniMax-M3.1-Flash"
-    assert [model.model_id for model in spec.models] == ["MiniMax-M3.1-Flash", "MiniMax-M3"]
+    assert [model.model_id for model in spec.models] == ["MiniMax-M3.1-Flash", "MiniMax-M3", "MiniMax-M4"]
     assert spec.models[0].max_output_tokens == 524288
     assert spec.models[0].thinking == ("adaptive",)
     assert spec.models[0].pricing_usd_per_million_tokens == {
@@ -45,7 +45,7 @@ def test_minimax_registry_contains_target_models_and_endpoints():
 def test_minimax_manifest_exposes_model_metadata_and_endpoint_choices():
     manifest = next(item for item in get_provider_manifest() if item["provider"] == "minimax")
 
-    assert manifest["model_ids"] == ["MiniMax-M3.1-Flash", "MiniMax-M3"]
+    assert manifest["model_ids"] == ["MiniMax-M3.1-Flash", "MiniMax-M3", "MiniMax-M4"]
     assert manifest["default_model_id"] == manifest["model_ids"][0]
     assert manifest["models"][0]["context_window"] == 1000000
     assert manifest["models"][0]["max_output_tokens"] == 524288
